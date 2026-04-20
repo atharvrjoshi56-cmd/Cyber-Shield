@@ -23,7 +23,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
-    const savedUser = localStorage.getItem("phishguard_auth");
+    const savedUser = localStorage.getItem("cybershield_auth");
     if (savedUser) {
       setUser(JSON.parse(savedUser));
     }
@@ -32,12 +32,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = (email: string, name: string) => {
     const newUser: User = { email, name, plan: "Free" };
     setUser(newUser);
-    localStorage.setItem("phishguard_auth", JSON.stringify(newUser));
+    localStorage.setItem("cybershield_auth", JSON.stringify(newUser));
   };
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem("phishguard_auth");
+    localStorage.removeItem("cybershield_auth");
   };
 
   const upgradePlan = (plan: Plan) => {
@@ -48,7 +48,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         trialExpires: plan !== "Free" ? new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString() : undefined 
       };
       setUser(updatedUser);
-      localStorage.setItem("phishguard_auth", JSON.stringify(updatedUser));
+      localStorage.setItem("cybershield_auth", JSON.stringify(updatedUser));
     }
   };
 

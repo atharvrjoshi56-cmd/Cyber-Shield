@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel AI — Phishing Shield</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ──────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">🛡️</div>
+      <div class="logo-text">
+        <span class="logo-name">Sentinel AI</span>
+        <span class="logo-sub">Phishing Shield</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div id="connection-dot" class="conn-dot conn-offline" title="Backend status"></div>
+      <button id="open-dashboard-btn" class="icon-btn" title="Open Dashboard">⬡</button>
+    </div>
+  </header>
+
+  <!-- ── CURRENT PAGE SECTION ────────────────────────────────────────── -->
+  <section class="card" id="current-page-card">
+    <div class="card-label">CURRENT PAGE</div>
+
+    <div id="current-url" class="url-display">Loading...</div>
+
+    <!-- Risk Gauge -->
+    <div class="gauge-container">
+      <div class="gauge-labels">
+        <span>Safe</span>
+        <span>Suspicious</span>
+        <span>Danger</span>
+      </div>
+      <div class="gauge-track">
+        <div id="gauge-fill" class="gauge-fill" style="width:0%"></div>
+        <div id="gauge-thumb" class="gauge-thumb" style="left:0%"></div>
+      </div>
+      <div class="gauge-score-row">
+        <span class="gauge-score-label">THREAT SCORE</span>
+        <span id="gauge-score" class="gauge-score-value">—</span>
+      </div>
+    </div>
+
+    <!-- Status badge -->
+    <div id="status-badge" class="status-badge status-idle">
+      <span id="status-icon">🔍</span>
+      <span id="status-text">Ready to scan</span>
+    </div>
+
+    <!-- Verdict text -->
+    <p id="verdict-text" class="verdict-text" style="display:none;"></p>
+
+    <!-- Scan button -->
+    <button id="scan-btn" class="scan-btn">
+      <span id="scan-btn-icon">🛡️</span>
+      <span id="scan-btn-label">Scan Current Tab</span>
+    </button>
+  </section>
+
+  <!-- ── AUTO-PROTECT TOGGLE ─────────────────────────────────────────── -->
+  <section class="card toggle-card">
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <div class="toggle-title">⚡ Auto-Protect Mode</div>
+        <div class="toggle-desc">Automatically scan every page you visit</div>
+      </div>
+      <label class="toggle-switch" for="auto-protect-toggle">
+        <input type="checkbox" id="auto-protect-toggle" />
+        <div class="toggle-track">
+          <div class="toggle-thumb"></div>
+        </div>
+      </label>
+    </div>
+  </section>
+
+  <!-- ── RECENT THREATS FEED ─────────────────────────────────────────── -->
+  <section class="card threats-card">
+    <div class="section-header">
+      <div class="card-label">RECENT THREATS</div>
+      <button id="refresh-threats-btn" class="refresh-btn" title="Refresh">↺</button>
+    </div>
+
+    <div id="threats-list" class="threats-list">
+      <div class="loading-row">
+        <div class="spinner"></div>
+        <span>Loading recent scans...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <button id="open-dashboard-footer-btn" class="dashboard-link-btn">
+      📊 Open Full Dashboard
+    </button>
+    <div class="footer-info">Powered by Sentinel AI © 2025</div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Sentinel AI — Phishing Shield",
+  "version": "1.0.0",
+  "description": "Real-time phishing detection extension powered by Sentinel AI. Scans URLs, emails, and links to protect you from cyber threats.",
+  "author": "Sentinel AI",
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Sentinel AI — Phishing Shield",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://outlook.live.com/*",
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "storage",
+    "notifications",
+    "contextMenus",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "http://localhost:5000/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["overlay.js", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

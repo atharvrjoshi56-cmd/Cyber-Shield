@@ -66,7 +66,7 @@ export default function Navbar() {
               <div className="p-2 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl shadow-lg ring-4 ring-blue-500/10">
                 <Shield className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-black text-gray-900 tracking-tight italic">PhishGuard<span className="text-blue-600">.AI</span></span>
+              <span className="text-xl font-black text-gray-900 tracking-tight italic">CyberShield<span className="text-blue-600">.AI</span></span>
             </motion.a>
 
             <div className="hidden md:flex items-center gap-1">

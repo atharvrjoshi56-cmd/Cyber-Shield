@@ -1,12 +1,24 @@
 const BASE = "/api";
 
 async function post<T>(path: string, body: object): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json();
+  let res: Response;
+  try {
+    res = await fetch(`${BASE}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("Cannot reach the backend server. Make sure the backend is running on port 5000.");
+  }
+
+  let data: any;
+  try {
+    data = await res.json();
+  } catch {
+    throw new Error("Backend returned an invalid response. Make sure the backend server is running on port 5000.");
+  }
+
   if (!res.ok) throw new Error(data.error || "Request failed");
   return data as T;
 }
@@ -30,7 +42,7 @@ export function scanURL(url: string): Promise<URLScanResult> {
   return post<URLScanResult>("/scan-url", { url });
 }
 
-// ── Email Analyzer ────────────────────────────────────────────────────────────
+// ── CyberShield MailGuard ────────────────────────────────────────────────────────────
 
 export interface EmailCheck {
   label: string;

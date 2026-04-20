@@ -10,7 +10,7 @@ export default function Footer() {
               <Shield className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h3 className="text-gray-900 font-bold">PhishGuard AI</h3>
+              <h3 className="text-gray-900 font-bold">CyberShield AI</h3>
               <p className="text-gray-600 text-sm">Protecting you from phishing threats</p>
             </div>
           </div>
@@ -33,7 +33,7 @@ export default function Footer() {
 
         <div className="mt-8 pt-8 border-t border-gray-200 text-center">
           <p className="text-gray-500 text-sm">
-            © 2026 PhishGuard AI. Built with AI-powered threat detection.
+            © 2026 CyberShield AI. Built with AI-powered threat detection.
           </p>
         </div>
       </div>

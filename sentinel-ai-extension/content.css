@@ -1,0 +1,16 @@
+/* ═══════════════════════════════════════════════════════════════
+   Sentinel AI — Content Script Styles
+   Minimal styles injected on Gmail / Outlook
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Ensure our injected elements don't inherit host page styles */
+#sentinel-scan-btn-gmail,
+#sentinel-scan-btn-outlook,
+#sentinel-email-scan-btn,
+#sentinel-email-panel,
+#sentinel-badge-gmail,
+#sentinel-badge-outlook {
+  all: initial;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}

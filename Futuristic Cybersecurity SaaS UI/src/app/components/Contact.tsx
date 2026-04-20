@@ -58,7 +58,7 @@ export default function Contact() {
 
               <div className="space-y-6">
                 {[
-                  { icon: Mail, label: "Email Support", value: "support@phishguard.ai" },
+                  { icon: Mail, label: "Email Support", value: "support@cybershield.ai" },
                   { icon: Phone, label: "Sales Inquiry", value: "+1 (555) 000-0000" },
                   { icon: MapPin, label: "Global HQ", value: "San Francisco, CA" }
                 ].map((item, i) => (

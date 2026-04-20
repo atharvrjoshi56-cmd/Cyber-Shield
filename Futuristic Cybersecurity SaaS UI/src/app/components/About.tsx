@@ -64,13 +64,13 @@ export default function About() {
             className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-200/50 rounded-full text-blue-600 text-sm font-medium mb-6"
           >
             <Shield className="w-4 h-4" />
-            About PhishGuard AI
+            About CyberShield AI
           </motion.div>
           <h2 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-gray-900 via-blue-900 to-gray-900 bg-clip-text text-transparent mb-6">
             Defending the Digital World
           </h2>
           <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
-            PhishGuard AI is a next-generation cybersecurity platform that leverages artificial intelligence and
+            CyberShield AI is a next-generation cybersecurity platform that leverages artificial intelligence and
             machine learning to detect, analyze, and neutralize phishing threats before they reach your users.
           </p>
         </motion.div>

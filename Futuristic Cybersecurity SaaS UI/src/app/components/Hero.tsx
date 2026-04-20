@@ -134,7 +134,7 @@ export default function Hero() {
                 >
                   <img
                     src={cyberShieldImg}
-                    alt="PhishGuard AI Shield"
+                    alt="CyberShield AI Shield"
                     className="w-[580px] h-[580px] object-contain drop-shadow-[0_0_120px_rgba(59,130,246,0.3)]"
                   />
                   {/* Floating Elements/Badges */}
